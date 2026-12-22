@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  background-color: #181d1a;
+}
+
+body {
+  margin: 0;
+  background-color: #f6f1e7;
+  color: #181d1a;
+  overflow-x: clip;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+::selection {
+  background-color: #e9a825;
+  color: #181d1a;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid #8c5e00;
+  outline-offset: 3px;
+}
+
+.bg-charcoal :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+.bg-charcoal-deep :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: #f5bd3b;
+}
+
+.skip-link:focus-visible {
+  outline-color: #f5bd3b;
+}
+
+main:focus {
+  outline: none;
+}
+
+label:has(input:focus-visible) {
+  outline: 3px solid #8c5e00;
+  outline-offset: 2px;
+}
+
+.font-display {
+  font-variation-settings: 'opsz' 72;
+}
+
+/* ONE signature drama treatment: edge-lit frame */
+.edge-lit {
+  border: 1px solid rgba(233, 168, 37, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(248, 228, 181, 0.24),
+    inset 1px 0 0 rgba(233, 168, 37, 0.12),
+    0 28px 80px -44px rgba(17, 21, 18, 0.55);
+  background-image: linear-gradient(135deg, rgba(233, 168, 37, 0.065), rgba(24, 29, 26, 0) 38%);
+}
+
+/* ONE CTA hover signature: fill-sweep */
+.btn-sweep {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid transparent;
+  transition:
+    color 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.btn-sweep::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--sweep-bg);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-sweep:hover::before,
+.btn-sweep:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.btn-sweep:hover,
+.btn-sweep:focus-visible {
+  color: var(--sweep-text);
+  border-color: var(--sweep-bg);
+}
+
+.cta-primary {
+  background-color: #e9a825;
+  color: #181d1a;
+  border-color: #e9a825;
+  --sweep-bg: #f6f1e7;
+  --sweep-text: #181d1a;
+}
+
+.cta-secondary {
+  background-color: rgba(246, 241, 231, 0.06);
+  color: #f6f1e7;
+  border-color: rgba(246, 241, 231, 0.32);
+  --sweep-bg: #e9a825;
+  --sweep-text: #181d1a;
+}
+
+.cta-dark {
+  background-color: #181d1a;
+  color: #f6f1e7;
+  border-color: #181d1a;
+  --sweep-bg: #e9a825;
+  --sweep-text: #181d1a;
+}
+
+.cta-outline {
+  background-color: #fcf9f3;
+  color: #181d1a;
+  border-color: rgba(24, 29, 26, 0.24);
+  --sweep-bg: #181d1a;
+  --sweep-text: #f6f1e7;
+}
+
+.cta-light-outline {
+  background-color: transparent;
+  color: #f6f1e7;
+  border-color: rgba(246, 241, 231, 0.32);
+  --sweep-bg: #f6f1e7;
+  --sweep-text: #181d1a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
