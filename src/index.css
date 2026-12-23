@@ -1,158 +1,465 @@
+@import './fonts.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: light;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  html {
+    --header: 4.0625rem;
+    background-color: theme('colors.navy.DEFAULT');
+    scroll-padding-top: calc(var(--header) + 1.5rem);
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      --header: 4.6875rem;
+    }
+  }
+
+  /* Sections have their own top padding, so they land flush under the header. */
+  section[id] {
+    scroll-margin-top: -1.5rem;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: theme('colors.cream.DEFAULT');
+    color: theme('colors.navy.DEFAULT');
+    font-family: theme('fontFamily.sans');
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: theme('fontFamily.display');
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: theme('colors.orange.DEFAULT');
+    color: theme('colors.navy.DEFAULT');
+  }
+
+  :focus-visible {
+    outline: 3px solid theme('colors.orange.deep');
+    outline-offset: 3px;
+  }
+
+  .on-navy :focus-visible,
+  .on-navy:focus-visible {
+    outline-color: theme('colors.orange.DEFAULT');
+  }
+
+  main:focus {
+    outline: none;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
-  background-color: #181d1a;
+@layer components {
+  .wrap {
+    --margin: 1.25rem;
+    width: 100%;
+    max-width: 80.5rem;
+    margin-inline: auto;
+    padding-inline: max(var(--margin), env(safe-area-inset-left)) max(var(--margin), env(safe-area-inset-right));
+  }
+
+  @media (min-width: 640px) {
+    .wrap {
+      --margin: 2.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .wrap {
+      --margin: 2.5rem;
+    }
+  }
+
+  .h2 {
+    font-size: clamp(2.15rem, 1.55rem + 2.6vw, 3.4rem);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.034em;
+  }
+
+  .h3 {
+    font-size: clamp(1.5rem, 1.35rem + 0.6vw, 1.85rem);
+    font-weight: 550;
+    line-height: 1.18;
+    letter-spacing: -0.022em;
+  }
+
+  .lead {
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
+    line-height: 1.65;
+  }
+
+  /* Inline link: underlined, with a tap area taller than the text. */
+  .link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: theme('colors.orange.DEFAULT');
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Buttons fill from left to right on hover. */
+  .btn {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.7rem 1.6rem;
+    border: 1px solid var(--edge, var(--fill));
+    border-radius: 999px;
+    color: var(--text);
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    background: linear-gradient(var(--sweep), var(--sweep)) no-repeat left / 0 100% var(--fill);
+    transition:
+      background-size 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.24s ease,
+      border-color 0.24s ease;
+  }
+
+  @media (hover: hover) {
+    .btn:hover {
+      border-color: var(--sweep);
+      background-size: 100% 100%;
+      color: var(--sweep-text);
+    }
+  }
+
+  .btn-orange {
+    --fill: theme('colors.orange.DEFAULT');
+    --text: theme('colors.navy.DEFAULT');
+    --sweep: theme('colors.cream.DEFAULT');
+    --sweep-text: theme('colors.navy.DEFAULT');
+  }
+
+  .btn-navy {
+    --fill: theme('colors.navy.DEFAULT');
+    --text: theme('colors.cream.DEFAULT');
+    --sweep: theme('colors.orange.DEFAULT');
+    --sweep-text: theme('colors.navy.DEFAULT');
+  }
+
+  .btn-outline {
+    --fill: transparent;
+    --edge: rgb(18 30 51 / 0.45);
+    --text: theme('colors.navy.DEFAULT');
+    --sweep: theme('colors.navy.DEFAULT');
+    --sweep-text: theme('colors.cream.DEFAULT');
+  }
+
+  .btn-outline-light {
+    --fill: rgb(246 241 231 / 0.05);
+    --edge: rgb(246 241 231 / 0.45);
+    --text: theme('colors.cream.DEFAULT');
+    --sweep: theme('colors.cream.DEFAULT');
+    --sweep-text: theme('colors.navy.DEFAULT');
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -5rem;
+    z-index: 60;
+    border-radius: 0.5rem;
+    background: theme('colors.navy.DEFAULT');
+    color: theme('colors.cream.DEFAULT');
+    padding: 0.85rem 1.2rem;
+    font-weight: 700;
+  }
+
+  .skip-link:focus {
+    top: 0.75rem;
+  }
+
+  /* Hero illustration. Its sky is the same navy as the section, so it needs no frame. */
+  .hero-scene {
+    display: block;
+    width: 100%;
+    aspect-ratio: 10 / 8.4;
+    object-fit: cover;
+    object-position: 50% 100%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24%);
+    mask-image: linear-gradient(to bottom, transparent, #000 24%);
+  }
+
+  @media (min-width: 1024px) {
+    .hero-scene {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 57%;
+      height: 100%;
+      aspect-ratio: auto;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 36%);
+      mask-image: linear-gradient(to right, transparent, #000 36%);
+    }
+  }
+
+  /* Dashed centre line between the two programmes. */
+  .lane-line {
+    background: repeating-linear-gradient(90deg, theme('colors.orange.DEFAULT') 0 22px, transparent 22px 40px) no-repeat top / 100% 3px;
+  }
+
+  @media (min-width: 1024px) {
+    .lane-line {
+      background: repeating-linear-gradient(180deg, theme('colors.orange.DEFAULT') 0 26px, transparent 26px 46px) no-repeat left / 3px 100%;
+    }
+  }
+
+  /* The enrolment steps sit along a road: down the side on phones, across on wider screens. */
+  .road-steps {
+    --gap: 2.5rem;
+    display: grid;
+    gap: var(--gap);
+  }
+
+  .road-steps > li {
+    position: relative;
+  }
+
+  /* Each stretch overlaps the next by 1px, or a hairline gap shows on some phones. */
+  .road-steps > li::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto calc(-1 * var(--gap) - 1px) 0;
+    width: 3rem;
+    padding: 3.2rem 0 0.2rem;
+    background:
+      linear-gradient(transparent 25%, theme('colors.orange.DEFAULT') 25% 75%, transparent 75%) center top / 3px 28px no-repeat round content-box,
+      theme('colors.navy.DEFAULT');
+  }
+
+  .road-steps > li:first-child::before {
+    border-radius: 1.5rem 1.5rem 0 0;
+  }
+
+  .road-steps > li:last-child::before {
+    bottom: 0;
+    padding-bottom: 1rem;
+    border-radius: 0 0 1.5rem 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .road-steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .road-steps > li::before {
+      inset: 0 calc(-1 * var(--gap) - 1px) auto 0;
+      width: auto;
+      height: 3.5rem;
+      padding: 0 0.4rem 0 3.6rem;
+      background:
+        linear-gradient(90deg, transparent 23%, theme('colors.orange.DEFAULT') 23% 77%, transparent 77%) left center / 56px 3px round no-repeat content-box,
+        theme('colors.navy.DEFAULT');
+    }
+
+    .road-steps > li:first-child::before {
+      border-radius: 1.75rem 0 0 1.75rem;
+    }
+
+    .road-steps > li:last-child::before {
+      inset: 0 -100vw auto 0;
+      padding-bottom: 0;
+      border-radius: 0;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .road-steps {
+      --gap: 4rem;
+    }
+  }
+
+  /* Gear levers: hovering a programme takes the lever from neutral to first, or from P to D. */
+  .knob-x,
+  .knob-y {
+    transition: transform 0.26s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .knob-x {
+    transition-delay: 0.2s;
+  }
+
+  @media (hover: hover) {
+    .group:hover .knob-x {
+      transform: translateX(-60px);
+      transition-delay: 0s;
+    }
+
+    .group:hover .knob-y {
+      transform: translateY(var(--shift));
+      transition-delay: var(--shift-delay, 0s);
+    }
+  }
+
+  /* Phone action bar. Slides away while the page's own buttons are on screen. */
+  .action-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    display: flex;
+    gap: 0.6rem;
+    border-top: 1px solid rgb(18 30 51 / 0.14);
+    background: theme('colors.cream.paper');
+    padding: 0.6rem max(0.9rem, env(safe-area-inset-right)) calc(0.6rem + env(safe-area-inset-bottom)) max(0.9rem, env(safe-area-inset-left));
+    transition:
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.28s;
+  }
+
+  .action-bar[data-shown='false'] {
+    transform: translateY(110%);
+    visibility: hidden;
+  }
+
+  @media (min-width: 768px) {
+    .action-bar {
+      display: none;
+    }
+  }
+
+  /* Full-screen menu on phones and tablets. */
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: theme('colors.navy.DEFAULT');
+    color: theme('colors.cream.DEFAULT');
+    overscroll-behavior: contain;
+  }
+
+  /* Browsers that do not know <dialog> would otherwise show the menu open. */
+  .menu:not([open]) {
+    display: none;
+  }
+
+  .menu::backdrop {
+    background: theme('colors.navy.DEFAULT');
+  }
+
+  /* Form controls. 16px text stops iPhones zooming in when a field is tapped. */
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3.25rem;
+    border: 1px solid #7a8291;
+    border-radius: 0.75rem;
+    background-color: #fff;
+    padding: 0.75rem 1rem;
+    color: theme('colors.navy.DEFAULT');
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .field[aria-invalid='true'] {
+    border-color: #a32212;
+    box-shadow: inset 0 0 0 1px #a32212;
+  }
+
+  .field:focus-visible {
+    outline-offset: 0;
+  }
+
+  select.field {
+    appearance: none;
+    padding-right: 3rem;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121E33' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center / 1.25rem;
+  }
+
+  .choice {
+    display: flex;
+    min-height: 3.25rem;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.7rem;
+    border: 1px solid #7a8291;
+    border-radius: 0.75rem;
+    background-color: #fff;
+    padding: 0.6rem 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .choice input {
+    width: 1.2rem;
+    height: 1.2rem;
+    flex-shrink: 0;
+    accent-color: theme('colors.navy.DEFAULT');
+  }
+
+  .choice:has(:checked) {
+    border-color: theme('colors.navy.DEFAULT');
+    background-color: theme('colors.orange.pale');
+    box-shadow: inset 0 0 0 1px theme('colors.navy.DEFAULT');
+  }
+
+  .choice:has(:focus-visible) {
+    outline: 3px solid theme('colors.orange.deep');
+    outline-offset: 2px;
+  }
+
+  /* The whole choice carries the focus ring, where the browser can do that. */
+  @supports selector(:has(*)) {
+    .choice input:focus-visible {
+      outline: none;
+    }
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
 }
 
-body {
-  margin: 0;
-  background-color: #f6f1e7;
-  color: #181d1a;
-  overflow-x: clip;
-}
-
-section[id] {
-  scroll-margin-top: 5.5rem;
-}
-
-::selection {
-  background-color: #e9a825;
-  color: #181d1a;
-}
-
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 3px solid #8c5e00;
-  outline-offset: 3px;
-}
-
-.bg-charcoal :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
-.bg-charcoal-deep :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline-color: #f5bd3b;
-}
-
-.skip-link:focus-visible {
-  outline-color: #f5bd3b;
-}
-
-main:focus {
-  outline: none;
-}
-
-label:has(input:focus-visible) {
-  outline: 3px solid #8c5e00;
-  outline-offset: 2px;
-}
-
-.font-display {
-  font-variation-settings: 'opsz' 72;
-}
-
-/* ONE signature drama treatment: edge-lit frame */
-.edge-lit {
-  border: 1px solid rgba(233, 168, 37, 0.36);
-  box-shadow:
-    inset 0 1px 0 rgba(248, 228, 181, 0.24),
-    inset 1px 0 0 rgba(233, 168, 37, 0.12),
-    0 28px 80px -44px rgba(17, 21, 18, 0.55);
-  background-image: linear-gradient(135deg, rgba(233, 168, 37, 0.065), rgba(24, 29, 26, 0) 38%);
-}
-
-/* ONE CTA hover signature: fill-sweep */
-.btn-sweep {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border: 1px solid transparent;
-  transition:
-    color 0.28s ease,
-    border-color 0.28s ease;
-}
-
-.btn-sweep::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-color: var(--sweep-bg);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.btn-sweep:hover::before,
-.btn-sweep:focus-visible::before {
-  transform: scaleX(1);
-}
-
-.btn-sweep:hover,
-.btn-sweep:focus-visible {
-  color: var(--sweep-text);
-  border-color: var(--sweep-bg);
-}
-
-.cta-primary {
-  background-color: #e9a825;
-  color: #181d1a;
-  border-color: #e9a825;
-  --sweep-bg: #f6f1e7;
-  --sweep-text: #181d1a;
-}
-
-.cta-secondary {
-  background-color: rgba(246, 241, 231, 0.06);
-  color: #f6f1e7;
-  border-color: rgba(246, 241, 231, 0.32);
-  --sweep-bg: #e9a825;
-  --sweep-text: #181d1a;
-}
-
-.cta-dark {
-  background-color: #181d1a;
-  color: #f6f1e7;
-  border-color: #181d1a;
-  --sweep-bg: #e9a825;
-  --sweep-text: #181d1a;
-}
-
-.cta-outline {
-  background-color: #fcf9f3;
-  color: #181d1a;
-  border-color: rgba(24, 29, 26, 0.24);
-  --sweep-bg: #181d1a;
-  --sweep-text: #f6f1e7;
-}
-
-.cta-light-outline {
-  background-color: transparent;
-  color: #f6f1e7;
-  border-color: rgba(246, 241, 231, 0.32);
-  --sweep-bg: #f6f1e7;
-  --sweep-text: #181d1a;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    transition-delay: 0s !important;
   }
 }

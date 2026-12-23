@@ -1,42 +1,36 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  content: ['./*.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
+      screens: {
+        // Small laptops, where the browser leaves little height for the first screen.
+        short: { raw: '(min-width: 1024px) and (max-height: 43.75rem)' },
+      },
       colors: {
-        charcoal: {
-          DEFAULT: '#181D1A',
-          deep: '#111512',
-          soft: '#232A25',
+        navy: {
+          DEFAULT: '#121E33',
+          deep: '#0C1526',
+          soft: '#1D2B47',
         },
-        amber: {
-          brand: '#E9A825',
-          bright: '#F5BD3B',
-          pale: '#F8E4B5',
-          ink: '#6B4800',
+        orange: {
+          DEFAULT: '#F09D34',
+          pale: '#FBE3C0',
+          deep: '#8F4A0C',
         },
-        ivory: {
+        cream: {
           DEFAULT: '#F6F1E7',
           warm: '#EFE7D8',
           paper: '#FCF9F3',
         },
-        sand: '#E9DFC9',
-        ink: '#181D1A',
-        muted: '#5D615A',
+        muted: '#525B6B',
       },
       fontFamily: {
-        display: ['"Fraunces Variable"', 'Fraunces', 'Georgia', 'serif'],
-        sans: ['"Manrope Variable"', 'Manrope', 'system-ui', 'sans-serif'],
-      },
-      maxWidth: {
-        site: '76rem',
+        display: ['"Fraunces Variable"', 'Georgia', '"Noto Serif"', 'serif'],
+        sans: ['"Manrope Variable"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        card: '0 24px 70px -32px rgba(24, 29, 26, 0.28)',
-        lift: '0 18px 50px -24px rgba(17, 21, 18, 0.35)',
-      },
-      backgroundImage: {
-        'road-grain': 'radial-gradient(circle at 15% 20%, rgba(233,168,37,0.12), transparent 30%), radial-gradient(circle at 90% 0%, rgba(246,241,231,0.06), transparent 25%)',
+        card: '0 1px 2px rgba(12, 21, 38, 0.05), 0 24px 56px -40px rgba(12, 21, 38, 0.22)',
       },
     },
   },
